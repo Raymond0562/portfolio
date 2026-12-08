@@ -151,6 +151,14 @@ export const RESUME = {
   ],
   projects: [
     {
+      name: "Multithreaded Wikipedia Word Indexer",
+      stack: "C++, Win32",
+      bullets: [
+        "Indexed all 4.5 billion words of a 30 GB Wikipedia dump in 17 seconds (1.8 GB/s, 269M words/s), counting 8.9 million unique words with a producer/consumer pipeline of Win32 semaphores and overlapping, sector-aligned blocks.",
+        "Designed lock-free per-thread hash tables averaging 1.09 probes per lookup with a parallel bin-range merge (453 ms), scaling 15x from 1 to 24 threads and tuning hash bins for a 20x speedup.",
+      ],
+    },
+    {
       name: "World Cup Predictor",
       stack: "Python, Machine Learning",
       bullets: [
