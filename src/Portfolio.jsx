@@ -630,12 +630,12 @@ export const PROJECTS_DATA = [
   },
   {
     id: "wiki-search",
-    name: "Wikipedia Word Search",
+    name: "Wikipedia Word Indexer",
     category: "systems",
     visual: "throughput",
     description:
-      "High-performance multithreaded keyword search over Wikipedia dumps. A reader streams the file in 1 to 16 MB blocks to search threads, scanning an 8.6 GB dump at about 2,100 MB/s for one keyword and 700 MB/s for 151 keywords at once.",
-    tags: ["C++", "Multithreading", "Win32 API", "String Search"],
+      "Multithreaded word-frequency indexer over Wikipedia dumps. A disk thread streams overlapping blocks to search threads that each fill a private, lock-free hash table, and merge threads combine them by bin range. Counts all 4.5 billion words of the 30 GB dump in 17 seconds (1.8 GB/s), finding 8.9 million unique words.",
+    tags: ["C++", "Multithreading", "Win32 API", "Hash Tables"],
     repo: "",
     featured: true,
   },
@@ -673,17 +673,17 @@ const WORLD_CUP_ODDS = [
   { team: "Brazil", p: 5.1 },
 ];
 
-// Search speed from CSCE313/HW3/experiments/RESULTS.md (cached, 1 MB blocks).
+// Indexing speed vs search threads, 8.6 GB dump, from CSCE313/hw4/results/threads.csv (mean of 2 runs).
 const SEARCH_THROUGHPUT = [
-  { x: 1, mbps: 2122 },
-  { x: 2, mbps: 2081 },
-  { x: 4, mbps: 2094 },
-  { x: 8, mbps: 2059 },
-  { x: 16, mbps: 1992 },
-  { x: 32, mbps: 1857 },
-  { x: 64, mbps: 1508 },
-  { x: 128, mbps: 814 },
-  { x: 151, mbps: 700 },
+  { x: 1, mbps: 132 },
+  { x: 2, mbps: 213 },
+  { x: 4, mbps: 420 },
+  { x: 6, mbps: 629 },
+  { x: 8, mbps: 860 },
+  { x: 12, mbps: 1230 },
+  { x: 16, mbps: 1566 },
+  { x: 20, mbps: 1858 },
+  { x: 24, mbps: 2047 },
 ];
 
 /* ----------------------------------------------------------------------------
@@ -1779,14 +1779,14 @@ function OddsVisual() {
   );
 }
 
-/** Word-search drawing: search speed against the number of keywords searched at once. */
+/** Word-indexer drawing: indexing speed against the number of search threads. */
 function ThroughputVisual() {
   const ref = useRef(null);
   const step = useStep(SEARCH_THROUGHPUT.length, 1100, ref);
   const max = 2200;
   return (
     <div ref={ref} className="flex w-full flex-col gap-2.5">
-      <VizCaption>search speed (MB/s) as the keyword list grows</VizCaption>
+      <VizCaption>indexing speed (MB/s) as threads are added</VizCaption>
       <ol className="grid grid-cols-9 gap-1.5">
         {SEARCH_THROUGHPUT.map((point, i) => (
           <li key={point.x} className="flex flex-col items-center gap-1">
@@ -1797,7 +1797,7 @@ function ThroughputVisual() {
               <Fill
                 axis="height"
                 pct={(point.mbps / max) * 100}
-                title={`${point.x} keyword${point.x === 1 ? "" : "s"}: ${point.mbps.toLocaleString("en-US")} MB/s`}
+                title={`${point.x} thread${point.x === 1 ? "" : "s"}:${point.mbps.toLocaleString("en-US")} MB/s`}
                 className={cx("bar-v", i !== step && "is-dim")}
                 trackClassName="w-[70%] max-w-[22px]"
               />
@@ -1808,7 +1808,7 @@ function ThroughputVisual() {
           </li>
         ))}
       </ol>
-      <p className="text-center font-mono text-[10px] text-zinc-600">keywords searched at once</p>
+      <p className="text-center font-mono text-[10px] text-zinc-600">search threads</p>
     </div>
   );
 }
