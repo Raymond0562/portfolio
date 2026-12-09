@@ -132,7 +132,7 @@ export const RESUME = {
   experience: [
     {
       id: "gcri",
-      role: "Undergraduate Research Team Lead",
+      role: "Undergraduate Researcher",
       period: "February 2026 – Present",
       org: "Texas A&M Global Cyber Research Institute",
       place: "College Station, TX",
