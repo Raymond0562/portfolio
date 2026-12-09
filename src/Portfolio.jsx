@@ -110,109 +110,108 @@ import {
  * -------------------------------------------------------------------------- */
 
 /* [EDIT HERE] Resume content.
- * The resume, transcribed from raymond_yang_resume.pdf. The Resume Sheet view
- * and the timeline both read from this, so edit it in one place.
+ * Mirrors docs/resume/resume.tex (the LaTeX resume): when one changes, change
+ * the other, then run `npm run resume-pdf`. Text between **double stars** is
+ * bold, like \textbf{} in the LaTeX. Only the Resume view and "Copy as text"
+ * read this; the timeline keeps its own longer wording.
  * (Phone number left out on purpose: this page is public.) */
 export const RESUME = {
   location: "Austin, TX",
+  portfolio: "https://raymondyang.vercel.app/",
   education: {
     school: "Texas A&M University",
-    date: "May 2028",
-    degree: "Bachelor of Science in Computer Engineering",
-    minors: "Minors: Mathematics, Cybersecurity",
-    notes: ["Craig & Galen Brown Engineering Honors Program | GPA: 4.00 / 4.00."],
+    date: "Expected May 2028",
+    degree: "Bachelor of Science in Computer Engineering; Minors in Mathematics, Cybersecurity",
+    place: "College Station, TX",
+    notes: [
+      "**GPA:** 4.00/4.00 | Craig & Galen Brown Engineering Honors Program",
+      "**Relevant Coursework:** Data Structures and Algorithms, Computer Systems, Computer Architecture and Design, Signals and Systems, Circuit Theory",
+      "**Awards:** Andy Grove Scholar, Dean's Honor Roll (Fall 2025, Spring 2026), AP Scholar with Distinction",
+    ],
   },
   experience: [
     {
       id: "gcri",
+      role: "Undergraduate Research Team Lead",
+      period: "February 2026 – Present",
       org: "Texas A&M Global Cyber Research Institute",
       place: "College Station, TX",
-      role: "Undergraduate Researcher",
-      period: "Feb 2026 - Present",
       bullets: [
-        "Leads hardware design and integration for a NASA USRC drone cybersecurity research project, managing embedded systems including Raspberry Pi, TPM, and GPS modules across ground-station and drone platforms.",
-        "Designing a TPM-based remote attestation pipeline with nonce challenge/response and PCR-backed evidence verification, rejecting tampered or incomplete baseline claims before granting network trust.",
-        "Building a dynamic VLAN segmentation and enforcement layer (hostapd/iptables/tc) with a 100-VLAN trusted pool, quarantining unattested devices and promoting verified drones into isolated trusted subnets.",
-        "Leading red-team exercises across a 3-node lab network (ground station, drone, and attacker device), simulating MITM, ARP-spoofing, and Scapy-based packet-injection attacks against the attestation service and MAVLink control channel.",
-        "Oversees procurement, assembly, and testing of drone subsystems to support simulated cyberattacks and defensive security validation.",
+        "Lead hardware for a **NASA USRC** drone security project, integrating **Raspberry Pi**, **TPM**, and GPS modules",
+        "Designing **TPM remote attestation** using nonce challenges and PCR evidence to block tampered drones",
+        "Built **100-VLAN** microsegmentation with **hostapd** and **iptables**, quarantining compromised devices",
+        "Led red-team tests on a 3-node network using MITM, ARP spoofing, and **Scapy** injection on **MAVLink**",
       ],
     },
     {
-      id: "nitro",
-      org: "Nitro Swimming",
-      place: "Austin, TX",
-      role: "Swim Instructor",
-      period: "Feb 2024 - Aug 2025",
-      bullets: [
-        "Instructed classes of 2 to 5 youth swimmers in water safety and competitive swim strokes.",
-        "Adapted training plans to individual skill levels, improving performance and confidence.",
-      ],
+      id: "bjj",
+      role: "Finance Officer",
+      period: "January 2025 – Present",
+      org: "Texas A&M Brazilian Jiu-Jitsu Club",
+      place: "College Station, TX",
+      bullets: ["Manage the club budget, dues tracking, and expense approvals for tournaments, seminars, and events"],
     },
   ],
   projects: [
     {
       name: "Multithreaded Wikipedia Word Indexer",
-      stack: "C++, Win32",
+      stack: "C++, Win32, Multithreading, Hash Tables",
       bullets: [
-        "Indexed all 4.5 billion words of a 30 GB Wikipedia dump in 17 seconds (1.8 GB/s, 269M words/s), counting 8.9 million unique words with a producer/consumer pipeline of Win32 semaphores and overlapping, sector-aligned blocks.",
-        "Designed lock-free per-thread hash tables averaging 1.09 probes per lookup with a parallel bin-range merge (453 ms), scaling 15x from 1 to 24 threads and tuning hash bins for a 20x speedup.",
+        "Indexed all **4.5B** words of a **30 GB** Wikipedia dump in **17 s** (**1.8 GB/s**), counting **8.9M** unique words",
+        "Built a producer/consumer pipeline with **Win32** semaphores and overlapping blocks so no word is split",
+        "Designed lock-free per-thread hash tables averaging **1.09** probes per lookup, merged in parallel in **453 ms**",
+        "Scaled **15×** from 1 to 24 threads (**132 MB/s** to **2.0 GB/s**) and tuned hash bins for a **20×** speedup",
+      ],
+    },
+    {
+      name: "64-bit ARMv8 Processor",
+      stack: "Verilog, Icarus Verilog, GTKWave",
+      bullets: [
+        "Designed a single-cycle **ARMv8 (LEGv8)** CPU in **Verilog** executing **11** instructions at one per clock",
+        "Built the datapath: **32×64-bit** register file, ALU, sign extender, and branch/next-PC logic",
+        "Verified with self-checking testbenches passing **64/64** control-unit tests and 2 full assembly programs",
       ],
     },
     {
       name: "World Cup Predictor",
-      stack: "Python, Machine Learning",
+      url: "https://github.com/Raymond0562/World-Cup-Predictor",
+      stack: "Python, scikit-learn, XGBoost, LightGBM, Streamlit",
       bullets: [
-        "Built an end-to-end ML pipeline on 49,500+ international football matches, benchmarking Logistic Regression, Random Forest, XGBoost, and LightGBM with isotonic-calibrated probabilities and a leakage-free, chronological train/validation split.",
-        "Engineered Elo, rolling-form, and momentum features and ran 10,000-iteration Monte Carlo simulations to forecast 2026 FIFA World Cup team odds at 60.8% test accuracy; deployed via Streamlit.",
+        "Trained 4 classifiers on **49,500+** matches, reaching **60.8%** test accuracy with **XGBoost** and **LightGBM**",
+        "Engineered Elo, rolling-form, and momentum features with a leakage-free chronological train/test split",
+        "Forecast 2026 World Cup odds with **10,000** Monte Carlo simulations, deployed in a **Streamlit** web app",
       ],
     },
     {
       name: "Real-Time CAN-to-UART Telemetry Relay",
+      url: "https://github.com/Raymond0562/can-uart-telemetry-relay",
       stack: "Embedded C",
       bullets: [
-        "Implemented an interrupt-driven CAN-to-UART relay using a 32-slot volatile circular buffer to safely hand frames from the receive ISR to the main loop, with endian-converted framing, overflow handling, and an RGB LED activity indicator.",
-      ],
-    },
-    {
-      name: "Crazy-8",
-      stack: "C++",
-      bullets: [
-        "Developed a full game engine in C++ (Game/Player/Card classes) with file-based deck loading, rank/suit/format validation, and manual dynamic memory management.",
-        "Implemented distinct AI and human player logic, including wild-card suit declaration, draw-pile/discard-pile reshuffling, and rule-driven move validation.",
+        "Wrote interrupt-driven firmware relaying every **CAN** frame over **UART** via a **32-slot** ring buffer",
+        "Encoded messages into **14-byte** frames and dropped overflow so the bus never stalls or overwrites data",
       ],
     },
     {
       name: "Automated File Organizer",
-      stack: "Python",
+      url: "https://github.com/Raymond0562/File_Organizer",
+      stack: "Python, watchdog, Multithreading",
       bullets: [
-        "Created a Python file organizer using watchdog to monitor Downloads in real time, sorting new files into 6 typed categories by extension and skipping files still mid-download via a size-stability check, with duplicate-name handling and one-command revert.",
+        "Built a real-time monitor sorting **40** file types into 6 categories using concurrent thread pools",
+        "Moved files only after 3 stable size checks, never touching in-progress downloads; supports one-command undo",
       ],
     },
   ],
-  leadership: [
-    {
-      id: "bjj",
-      org: "Texas A&M Brazilian Jiu-Jitsu Club",
-      place: "College Station, TX",
-      role: "Finance Officer",
-      period: "Jan 2025 - Present",
-      bullets: [
-        "Manage budgeting, dues tracking, and expense approvals; advise club leadership team on resource allocation for tournaments, seminars, and social events.",
-      ],
-    },
-  ],
-  additional: [
-    { k: "Technical Skills", v: "Python, Java, C++, C, LaTeX, Linux/Unix, Verilog, Git, Bash, redteaming" },
-    { k: "Honors", v: "Fall 2025/Spring 2026 Dean's Honor Roll, AP Scholar with Distinction; UIL 6A State Gold Medalist (2022, 2023)" },
-    { k: "Language Fluency", v: "Mandarin (fluent), Spanish (proficient)" },
-    { k: "Organizations", v: "Cybersecurity Club, Sophomores Advancing in Leadership, Fish Camp, BVMMA" },
+  skills: [
+    { k: "Languages", v: "C++, C, Python, Rust, Java, Verilog, SQL, Bash" },
+    { k: "Systems/Hardware", v: "Embedded Systems, Multithreading, Virtual Memory, Interrupts, ARMv8, CAN, UART, Linux" },
+    { k: "Security/Networking", v: "TPM Attestation, Red Teaming (MITM, ARP Spoofing), Scapy, iptables, VLANs, MAVLink" },
+    { k: "Tools/Frameworks", v: "Git, Visual Studio, Icarus Verilog, GTKWave, pandas, NumPy, scikit-learn, XGBoost" },
+    { k: "Spoken", v: "Mandarin (fluent), Spanish (proficient)" },
   ],
 };
 
-/** Looks up a resume job by id so the timeline reuses its wording instead of
- *  keeping a second copy. Throws at load time if the id is misspelled, which
- *  is the point: a broken link between the two lists should not ship. */
-const resumeJob = (id) => [...RESUME.experience, ...RESUME.leadership].find((job) => job.id === id);
+/** Drops the **bold** markers, for the plain-text copy of the resume. */
+const plainText = (text) => text.replaceAll("**", "");
 
 export const PORTFOLIO_CONFIG = {
   name: "Raymond Yang",
@@ -492,7 +491,7 @@ export const PORTFOLIO_CONFIG = {
 
   // [EDIT HERE] Experience timeline. Add an entry anywhere in the list; it is
   // sorted by `start`. `kind` picks the icon (work | edu | lead) and `badge`
-  // adds the green pill. Reuse resume wording with resumeJob(id) where it fits.
+  // adds the green pill.
   // `start` (YYYY-MM) is only used to sort; `period` is what is shown.
   timeline: [
     {
@@ -511,10 +510,16 @@ export const PORTFOLIO_CONFIG = {
       start: "2026-02",
       kind: "work",
       org: "Texas A&M Global Cyber Research Institute (GCRI)",
-      role: resumeJob("gcri").role,
+      role: "Undergraduate Researcher",
       period: "Feb 2026 – Present",
       summary: "NASA USRC drone cybersecurity research: hardware, attestation, segmentation, and red teaming.",
-      bullets: resumeJob("gcri").bullets,
+      bullets: [
+        "Leads hardware design and integration for a NASA USRC drone cybersecurity research project, managing embedded systems including Raspberry Pi, TPM, and GPS modules across ground-station and drone platforms.",
+        "Designing a TPM-based remote attestation pipeline with nonce challenge/response and PCR-backed evidence verification, rejecting tampered or incomplete baseline claims before granting network trust.",
+        "Building a dynamic VLAN segmentation and enforcement layer (hostapd/iptables/tc) with a 100-VLAN trusted pool, quarantining unattested devices and promoting verified drones into isolated trusted subnets.",
+        "Leading red-team exercises across a 3-node lab network (ground station, drone, and attacker device), simulating MITM, ARP-spoofing, and Scapy-based packet-injection attacks against the attestation service and MAVLink control channel.",
+        "Oversees procurement, assembly, and testing of drone subsystems to support simulated cyberattacks and defensive security validation.",
+      ],
     },
     {
       id: "tamu",
@@ -531,21 +536,26 @@ export const PORTFOLIO_CONFIG = {
       id: "bjj",
       start: "2025-01",
       kind: "lead",
-      org: resumeJob("bjj").org,
-      role: resumeJob("bjj").role,
+      org: "Texas A&M Brazilian Jiu-Jitsu Club",
+      role: "Finance Officer",
       period: "Jan 2025 – Present",
       summary: "",
-      bullets: resumeJob("bjj").bullets,
+      bullets: [
+        "Manage budgeting, dues tracking, and expense approvals; advise club leadership team on resource allocation for tournaments, seminars, and social events.",
+      ],
     },
     {
       id: "nitro",
       start: "2024-02",
       kind: "work",
       org: "Nitro Swimming · Austin, TX",
-      role: resumeJob("nitro").role,
+      role: "Swim Instructor",
       period: "Feb 2024 – Aug 2025",
       summary: "",
-      bullets: resumeJob("nitro").bullets,
+      bullets: [
+        "Instructed classes of 2 to 5 youth swimmers in water safety and competitive swim strokes.",
+        "Adapted training plans to individual skill levels, improving performance and confidence.",
+      ],
     },
   ],
 };
@@ -2517,26 +2527,18 @@ const Projects = memo(function Projects() {
  */
 function buildResumeText() {
   const R = RESUME;
-  const out = [C.name.toUpperCase()];
-  out.push([R.location, C.contact.email, C.contact.linkedin.replace("https://www.", "")].filter(Boolean).join(" | "), "");
-  out.push("EDUCATION", `${R.education.school} (${R.education.date})`, `${R.education.degree}, ${R.education.minors}`);
-  for (const note of R.education.notes) out.push(`- ${note}`);
-  const jobs = (title, list) => {
-    out.push("", title);
-    for (const job of list) {
-      out.push(`${job.org}, ${job.place} (${job.period})`, job.role);
-      for (const bullet of job.bullets) out.push(`- ${bullet}`);
-    }
-  };
-  jobs("WORK EXPERIENCE", R.experience);
-  out.push("", "PROJECTS");
-  for (const project of R.projects) {
-    out.push(`${project.name} (${project.stack})`);
-    for (const bullet of project.bullets) out.push(`- ${bullet}`);
+  const bullets = (list) => list.map((item) => `- ${plainText(item)}`);
+  const out = [C.name];
+  out.push([R.location, C.contact.email, C.contact.linkedin, C.contact.github, R.portfolio].join(" | "), "");
+  out.push("EDUCATION", `${R.education.school} | ${R.education.date}`, `${R.education.degree} | ${R.education.place}`);
+  out.push(...bullets(R.education.notes), "", "EXPERIENCE");
+  for (const job of R.experience) {
+    out.push(`${job.role} | ${job.period}`, `${job.org} | ${job.place}`, ...bullets(job.bullets));
   }
-  jobs("LEADERSHIP / ACTIVITIES", R.leadership);
-  out.push("", "ADDITIONAL");
-  for (const row of R.additional) out.push(`${row.k}: ${row.v}`);
+  out.push("", "PROJECTS");
+  for (const project of R.projects) out.push(`${project.name} | ${project.stack}`, ...bullets(project.bullets));
+  out.push("", "SKILLS");
+  for (const row of R.skills) out.push(`${row.k}: ${row.v}`);
   return out.join("\n");
 }
 
@@ -2625,27 +2627,48 @@ function SheetBullets({ items }) {
   return (
     <ul className="list-disc space-y-0.5 pl-5 text-[13px] leading-relaxed text-zinc-800">
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>
+          <Rich text={item} />
+        </li>
       ))}
     </ul>
   );
 }
 
 /**
- * One job or leadership entry in the resume sheet.
- * @param {{job: {org: string, place: string, role: string, period: string, bullets: string[]}}} props
+ * Resume text with **bold** spans, the \textbf{} of the LaTeX resume. Odd
+ * pieces of the split are the bold ones. Plain React text, no HTML parsing.
+ * @param {{text: string}} props
  */
-function SheetJob({ job }) {
+function Rich({ text }) {
+  return text.split("**").map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold">
+        {part}
+      </strong>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    ),
+  );
+}
+
+/**
+ * A two-row heading like the LaTeX \resumeSubheading: bold title and date on
+ * top, italic subtitle and place underneath, then the bullets.
+ * @param {{title: string, date: string, subtitle: string, place: string, bullets: string[]}} props
+ */
+function SheetEntry({ title, date, subtitle, place, bullets }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-0.5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <p className="text-[13.5px] font-bold">
-          {job.org}, <span className="font-normal">{job.place}</span>
-        </p>
-        <p className="text-[13px]">{job.period}</p>
+        <p className="text-[13.5px] font-bold">{title}</p>
+        <p className="text-[13px]">{date}</p>
       </div>
-      <p className="text-[13px] italic">{job.role}</p>
-      <SheetBullets items={job.bullets} />
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-[12.5px] italic">
+        <p>{subtitle}</p>
+        <p>{place}</p>
+      </div>
+      <SheetBullets items={bullets} />
     </div>
   );
 }
@@ -2659,7 +2682,12 @@ function SheetJob({ job }) {
  */
 const ResumeSheet = memo(function ResumeSheet({ onDownload, onCopy }) {
   const R = RESUME;
-  const linkedin = safeHref(C.contact.linkedin);
+  // Same order and link labels as the LaTeX header (minus the phone number).
+  const links = [
+    { label: "LinkedIn", href: safeHref(C.contact.linkedin) },
+    { label: "GitHub", href: safeHref(C.contact.github) },
+    { label: "Portfolio", href: safeHref(R.portfolio) },
+  ].filter((link) => link.href);
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -2675,61 +2703,69 @@ const ResumeSheet = memo(function ResumeSheet({ onDownload, onCopy }) {
 
       <article className="sheet flex flex-col gap-5" aria-label="Resume">
         <header className="flex flex-col items-center gap-1.5 text-center">
-          <h3 className="text-2xl font-bold uppercase tracking-wide">{C.name}</h3>
+          <h3 className="text-3xl font-bold tracking-wide">{C.name}</h3>
           <p className="flex flex-wrap justify-center gap-x-2 gap-y-0.5 text-[13px] text-zinc-800">
             <span>{R.location}</span>
             <span aria-hidden="true">|</span>
             <span className="select-all">{C.contact.email}</span>
-            {linkedin ? (
-              <>
+            {links.map((link) => (
+              <React.Fragment key={link.label}>
                 <span aria-hidden="true">|</span>
-                <ExternalLink href={linkedin} className="underline underline-offset-2">
-                  {linkedin.replace("https://www.", "").replace(/\/$/, "")}
+                <ExternalLink href={link.href} className="underline underline-offset-2">
+                  {link.label}
                 </ExternalLink>
-              </>
-            ) : null}
+              </React.Fragment>
+            ))}
           </p>
         </header>
 
         <SheetSection title="Education">
-          <div className="flex flex-col gap-1">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <p className="text-[13.5px] font-bold">{R.education.school}</p>
-              <p className="text-[13px]">{R.education.date}</p>
-            </div>
-            <p className="text-[13px] italic">
-              {R.education.degree}, {R.education.minors}
-            </p>
-            <SheetBullets items={R.education.notes} />
-          </div>
+          <SheetEntry
+            title={R.education.school}
+            date={R.education.date}
+            subtitle={R.education.degree}
+            place={R.education.place}
+            bullets={R.education.notes}
+          />
         </SheetSection>
 
-        <SheetSection title="Work Experience">
+        <SheetSection title="Experience">
           {R.experience.map((job) => (
-            <SheetJob key={job.id} job={job} />
+            <SheetEntry
+              key={job.id}
+              title={job.role}
+              date={job.period}
+              subtitle={job.org}
+              place={job.place}
+              bullets={job.bullets}
+            />
           ))}
         </SheetSection>
 
         <SheetSection title="Projects">
-          {R.projects.map((project) => (
-            <div key={project.name} className="flex flex-col gap-1">
-              <p className="text-[13.5px] font-bold">
-                {project.name} ({project.stack})
-              </p>
-              <SheetBullets items={project.bullets} />
-            </div>
-          ))}
+          {R.projects.map((project) => {
+            const href = project.url ? safeHref(project.url) : "";
+            return (
+              <div key={project.name} className="flex flex-col gap-0.5">
+                <p className="text-[13.5px]">
+                  {href ? (
+                    <ExternalLink href={href} className="font-bold underline underline-offset-2">
+                      {project.name}
+                    </ExternalLink>
+                  ) : (
+                    <span className="font-bold">{project.name}</span>
+                  )}{" "}
+                  | <em>{project.stack}</em>
+                </p>
+                <SheetBullets items={project.bullets} />
+              </div>
+            );
+          })}
         </SheetSection>
 
-        <SheetSection title="Leadership / Activities">
-          {R.leadership.map((job) => (
-            <SheetJob key={job.id} job={job} />
-          ))}
-        </SheetSection>
-
-        <SheetSection title="Additional">
+        <SheetSection title="Skills">
           <dl className="flex flex-col gap-1 text-[13px] leading-relaxed text-zinc-800">
-            {R.additional.map((row) => (
+            {R.skills.map((row) => (
               <div key={row.k}>
                 <dt className="inline font-bold">{row.k}: </dt>
                 <dd className="inline">{row.v}</dd>
