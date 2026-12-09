@@ -1,0 +1,187 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated PDF is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge Raymond Yang} \\ \vspace{2pt}
+    \small Austin, TX $|$ 
+    \href{mailto:raymondyang490@gmail.com}{\underline{raymondyang490@gmail.com}} $|$
+    \href{https://www.linkedin.com/in/raymond-yang-tamu/}{\underline{LinkedIn}} $|$
+    \href{https://github.com/Raymond0562}{\underline{GitHub}} $|$
+    \href{https://raymondyang.vercel.app/}{\underline{Portfolio}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Texas A\&M University}{Expected May 2028}
+      {Bachelor of Science in Computer Engineering; Minors in Mathematics, Cybersecurity}{College Station, TX}
+      \resumeItemListStart
+        \resumeItem{\textbf{GPA:} 4.00/4.00 $|$ Craig \& Galen Brown Engineering Honors Program}
+        \resumeItem{\textbf{Relevant Coursework:} Data Structures and Algorithms, Computer Systems, Computer Architecture and Design, Signals and Systems, Circuit Theory}
+        \resumeItem{\textbf{Awards:} Andy Grove Scholar, Dean's Honor Roll (Fall 2025, Spring 2026)}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Undergraduate Researcher}{February 2026 -- Present}
+      {Texas A\&M Global Cyber Research Institute}{College Station, TX}
+      \resumeItemListStart
+        \resumeItem{Lead hardware for a \textbf{NASA USRC} drone security project, integrating \textbf{Raspberry Pi}, \textbf{TPM}, and GPS modules}
+        \resumeItem{Designing \textbf{TPM remote attestation} using nonce challenges and PCR evidence to block tampered drones}
+        \resumeItem{Built \textbf{100-VLAN} microsegmentation with \textbf{hostapd} and \textbf{iptables}, quarantining compromised devices}
+        \resumeItem{Led red-team tests on a 3-node network using MITM, ARP spoofing, and \textbf{Scapy} injection on \textbf{MAVLink}}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Finance Officer}{January 2025 -- Present}
+      {Texas A\&M Brazilian Jiu-Jitsu Club}{College Station, TX}
+      \resumeItemListStart
+        \resumeItem{Manage the club budget, dues tracking, and expense approvals for tournaments, seminars, and events}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      % Repo is private: github.com/Raymond0562/wikipedia-word-search
+      \resumeProjectHeading
+          {\textbf{Multithreaded Wikipedia Word Indexer} $|$ \emph{C++, Win32, Multithreading, Hash Tables}}{}
+          \resumeItemListStart
+            \resumeItem{Indexed all \textbf{4.5B} words of a \textbf{30 GB} Wikipedia dump in \textbf{17 s} (\textbf{1.8 GB/s}), counting \textbf{8.9M} unique words}
+            \resumeItem{Built a producer/consumer pipeline with \textbf{Win32} semaphores and overlapping blocks so no word is split}
+            \resumeItem{Designed lock-free per-thread hash tables averaging \textbf{1.09} probes per lookup, merged in parallel in \textbf{453 ms}}
+            \resumeItem{Scaled \textbf{15$\times$} from 1 to 24 threads (\textbf{132 MB/s} to \textbf{2.0 GB/s}) and tuned hash bins for a \textbf{20$\times$} speedup}
+          \resumeItemListEnd
+
+      % Repo is private: github.com/Raymond0562/armv8-single-cycle-processor
+      \resumeProjectHeading
+          {\textbf{64-bit ARMv8 Processor} $|$ \emph{Verilog, Icarus Verilog, GTKWave}}{}
+          \resumeItemListStart
+            \resumeItem{Designed a single-cycle \textbf{ARMv8 (LEGv8)} CPU in \textbf{Verilog} executing \textbf{11} instructions at one per clock}
+            \resumeItem{Built the datapath: \textbf{32$\times$64-bit} register file, ALU, sign extender, and branch/next-PC logic}
+            \resumeItem{Verified with self-checking testbenches passing \textbf{64/64} control-unit tests and 2 full assembly programs}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{\href{https://github.com/Raymond0562/World-Cup-Predictor}{\underline{World Cup Predictor}}} $|$ \emph{Python, scikit-learn, XGBoost, LightGBM, Streamlit}}{}
+          \resumeItemListStart
+            \resumeItem{Trained 4 classifiers on \textbf{49,500+} matches, reaching \textbf{60.8\%} test accuracy with \textbf{XGBoost} and \textbf{LightGBM}}
+            \resumeItem{Engineered Elo, rolling-form, and momentum features with a leakage-free chronological train/test split}
+            \resumeItem{Forecast 2026 World Cup odds with \textbf{10,000} Monte Carlo simulations, deployed in a \textbf{Streamlit} web app}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{\href{https://github.com/Raymond0562/can-uart-telemetry-relay}{\underline{Real-Time CAN-to-UART Telemetry Relay}}} $|$ \emph{Embedded C}}{}
+          \resumeItemListStart
+            \resumeItem{Wrote interrupt-driven firmware relaying every \textbf{CAN} frame over \textbf{UART} via a \textbf{32-slot} ring buffer}
+            \resumeItem{Encoded messages into \textbf{14-byte} frames and dropped overflow so the bus never stalls or overwrites data}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{\href{https://github.com/Raymond0562/File_Organizer}{\underline{Automated File Organizer}}} $|$ \emph{Python, watchdog, Multithreading}}{}
+          \resumeItemListStart
+            \resumeItem{Built a real-time monitor sorting \textbf{40} file types into 6 categories using concurrent thread pools}
+            \resumeItem{Moved files only after 3 stable size checks, never touching in-progress downloads; supports one-command undo}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+
+%-----------SKILLS-----------
+\section{Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: C++, C, Python, Rust, Java, Verilog, SQL, Bash} \\
+     \textbf{Systems/Hardware}{: Embedded Systems, Multithreading, Virtual Memory, Interrupts, ARMv8, CAN, UART, Linux} \\
+     \textbf{Security/Networking}{: TPM Attestation, Red Teaming (MITM, ARP Spoofing), Scapy, iptables, VLANs, MAVLink} \\
+     \textbf{Tools/Frameworks}{: Git, Visual Studio, Icarus Verilog, GTKWave, pandas, NumPy, scikit-learn, XGBoost} \\
+     \textbf{Spoken}{: Mandarin (fluent), Spanish (proficient)}
+    }}
+ \end{itemize}
+
+\end{document}
