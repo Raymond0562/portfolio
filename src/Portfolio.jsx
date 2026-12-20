@@ -246,8 +246,8 @@ export const PORTFOLIO_CONFIG = {
   },
 
   location: {
-    city: "College Station, TX",
-    coords: "30.6280° N, 96.3344° W",
+    city: "Austin, TX",
+    coords: "30.2672° N, 97.7431° W",
     timeZone: "America/Chicago",
   },
 
@@ -3373,15 +3373,13 @@ const Background = memo(function Background() {
   const rootRef = useRef(null);
   const hotRef = useRef(null);
   const canvasRef = useRef(null);
-  const labelRef = useRef(null);
 
   useEffect(() => {
     const root = rootRef.current;
     const hot = hotRef.current;
     const canvas = canvasRef.current;
-    const label = labelRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!root || !hot || !label || !ctx) return undefined;
+    if (!root || !hot || !ctx) return undefined;
 
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const REACH = 110; // how close the cursor gets before a star feels it
@@ -3401,9 +3399,6 @@ const Background = memo(function Background() {
     // under it has moved.
     let pointerDirty = false;
     let pointerOnContent = null; // null = not worked out since the last move
-    let labelled = null;
-    let labelW = 0;
-    let labelH = 0;
 
     // True when page content (text, a card, a control) is drawn at this point.
     // The backdrop ignores pointer events, so it is never the element found.
@@ -3417,7 +3412,7 @@ const Background = memo(function Background() {
       return false;
     };
     // Hit-testing forces the browser to have layout ready, so do it at most
-    // once per pointer move and share the answer between push and label.
+    // once per pointer move and reuse the answer for every figure.
     const isPointerOnContent = () => {
       if (pointerOnContent === null) pointerOnContent = hasContentAt(pointer.x, pointer.y);
       return pointerOnContent;
@@ -3467,53 +3462,6 @@ const Background = memo(function Background() {
         moving = true;
       }
       return moving;
-    };
-
-    // Names the constellation under the cursor. The label is a DOM node, not
-    // canvas text, so the canvas's centre fade does not dim it.
-    const updateLabel = () => {
-      const PAD = 16;
-      let hit = null;
-      let best = Infinity;
-      if (pointer.active) {
-        for (const sky of placed) {
-          if (!sky.free) continue;
-          const left = sky.minX + sky.ox - PAD;
-          const right = sky.maxX + sky.ox + PAD;
-          const top = sky.minY + sky.oy - PAD;
-          const bottom = sky.maxY + sky.oy + PAD;
-          if (pointer.x < left || pointer.x > right || pointer.y < top || pointer.y > bottom) continue;
-          const dist = Math.hypot(pointer.x - (left + right) / 2, pointer.y - (top + bottom) / 2);
-          if (dist < best) {
-            best = dist;
-            hit = sky;
-          }
-        }
-      }
-      // Hovering content that happens to sit over a figure is not hovering the figure.
-      if (hit && isPointerOnContent()) hit = null;
-      if (!hit) {
-        label.classList.remove("is-on");
-        labelled = null;
-        return;
-      }
-      if (hit !== labelled) {
-        label.textContent = hit.name;
-        // Measure once per name rather than every frame the label is shown.
-        labelW = label.offsetWidth;
-        labelH = label.offsetHeight;
-        labelled = hit;
-      }
-      // Under the figure, or above it when there is no room below.
-      const below = hit.maxY + hit.oy + 14;
-      const y = below + 24 > height ? hit.minY + hit.oy - 34 : below;
-      const x = Math.min(Math.max((hit.minX + hit.maxX) / 2 + hit.ox, 70), Math.max(70, width - 70));
-      label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translateX(-50%)`;
-      // Stay hidden while any content overlaps where the label would be.
-      const half = labelW / 2;
-      const midY = y + labelH / 2;
-      const covered = [x - half, x, x + half].some((px) => hasContentAt(px, midY));
-      label.classList.toggle("is-on", !covered);
     };
 
     const draw = () => {
@@ -3580,17 +3528,11 @@ const Background = memo(function Background() {
           phase: i * 2.3 + j * 1.1,
         }));
         const xs = stars.map((star) => star.x);
-        const ys = stars.map((star) => star.y);
         const minX = Math.min(...xs);
         const maxX = Math.max(...xs);
         return {
-          name: sky.name,
           lines: sky.lines,
           stars,
-          minX,
-          maxX,
-          minY: Math.min(...ys),
-          maxY: Math.max(...ys),
           free: maxX < contentLeft - 12 || minX > contentRight + 12,
           ox: 0,
           oy: 0,
@@ -3599,7 +3541,6 @@ const Background = memo(function Background() {
         };
       });
       pointerOnContent = null;
-      updateLabel();
       draw();
     };
 
@@ -3613,7 +3554,6 @@ const Background = memo(function Background() {
       const moving = step();
       const busy = moving || pointerDirty;
       if (!busy && time - lastPaint < IDLE_FRAME_MS) return;
-      if (busy) updateLabel();
       pointerDirty = false;
       now = time;
       lastPaint = time;
@@ -3634,13 +3574,6 @@ const Background = memo(function Background() {
       hot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
       hot.style.backgroundPosition = `${-tx}px ${-ty}px`;
       root.classList.add("has-pointer");
-      // With reduced motion there is no frame loop, so the label is kept up
-      // to date from here instead.
-      if (reduce) {
-        pointerOnContent = null;
-        pointerDirty = false;
-        updateLabel();
-      }
     };
     const onPointerMove = (event) => {
       pointer.x = event.clientX;
@@ -3652,12 +3585,10 @@ const Background = memo(function Background() {
     const onPointerGone = () => {
       pointer.active = false;
       pointerDirty = true;
-      if (reduce) updateLabel();
     };
     // Scrolling changes what is under a cursor that has not moved.
     const onScroll = () => {
       pointerDirty = true;
-      if (reduce && pointer.active && !spotRaf) spotRaf = requestAnimationFrame(moveSpot);
     };
     // A drag-resize fires many events per frame; lay out once per frame.
     const onResize = () => {
@@ -3703,7 +3634,6 @@ const Background = memo(function Background() {
       <div className="bg-fade" />
       {/* Drawn last so the bottom fade does not dim the constellations. */}
       <canvas ref={canvasRef} className="bg-net" />
-      <div ref={labelRef} className="bg-sky-label" />
     </div>
   );
 });

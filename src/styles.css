@@ -88,23 +88,6 @@ h2, h3 { text-wrap: balance; }
 }
 /* Small screens: content fills the width, so the sky steps back. */
 @media (max-width: 699px) { .bg-net { opacity: 0.5; } }
-/* Name of the constellation under the cursor; moved with a CSSOM transform. */
-.bg > .bg-sky-label {
-  inset: 0 auto auto 0;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid rgba(251, 146, 60, 0.4);
-  border-radius: 999px;
-  background: rgba(9, 9, 11, 0.8);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #fb923c;
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-.bg > .bg-sky-label.is-on { opacity: 1; }
 .bg-dots {
   background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
   background-size: 24px 24px;
