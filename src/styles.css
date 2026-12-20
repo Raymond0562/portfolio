@@ -623,7 +623,8 @@ h2, h3 { text-wrap: balance; }
   width: 100%;
   flex-direction: column;
   gap: 0.375rem;
-  padding: 0.4rem;
+  min-width: 0;
+  padding: 0.3rem;
   border: 1px solid transparent;
   border-radius: 10px;
   text-align: left;

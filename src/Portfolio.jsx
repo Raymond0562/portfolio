@@ -286,7 +286,7 @@ export const PORTFOLIO_CONFIG = {
     "In class I'm in the Engineering Honors program with minors in Mathematics and Cybersecurity, taking the honors sections of computer systems, computer architecture, circuit theory, and differential equations. In January 2027 I join Collins Aerospace as a software engineering co-op.",
   ],
 
-  // From the unofficial transcript (13 Nov 2026).
+  // From the unofficial transcript, updated with Fall 2026 final grades (Dec 2026).
   education: {
     degree: "B.S. Computer Engineering",
     school: "Texas A&M University",
@@ -352,13 +352,21 @@ export const PORTFOLIO_CONFIG = {
         t: "Fall 26",
         full: "Fall 2026",
         hours: 14,
-        now: true,
+        gpa: "4.00",
         courses: [
           { c: "CSCE 313", n: "Introduction to Computer Systems", cr: 4, h: true },
           { c: "ECEN 350", n: "Computer Architecture & Design", cr: 4, h: true },
           { c: "ECEN 314", n: "Signals & Systems", cr: 3 },
           { c: "MUSC 327", n: "Popular Music in the African Diaspora", cr: 3 },
         ],
+      },
+      {
+        t: "Spr 27",
+        full: "Spring 2027",
+        hours: 1,
+        now: true,
+        note: "off in the real world :)",
+        courses: [{ c: "ENGR 385", n: "Problems for Co-Op Students", cr: 1 }],
       },
     ],
   },
@@ -367,8 +375,8 @@ export const PORTFOLIO_CONFIG = {
     {
       label: "Systems & architecture",
       items: [
-        { c: "CSCE 313", n: "Computer Systems", h: true, now: true },
-        { c: "ECEN 350", n: "Computer Architecture & Design", h: true, now: true },
+        { c: "CSCE 313", n: "Computer Systems", h: true },
+        { c: "ECEN 350", n: "Computer Architecture & Design", h: true },
         { c: "ECEN 248", n: "Digital System Design" },
       ],
     },
@@ -384,7 +392,7 @@ export const PORTFOLIO_CONFIG = {
       label: "Circuits & signals",
       items: [
         { c: "ECEN 214", n: "Electrical Circuit Theory", h: true },
-        { c: "ECEN 314", n: "Signals & Systems", now: true },
+        { c: "ECEN 314", n: "Signals & Systems" },
       ],
     },
     {
@@ -1460,7 +1468,7 @@ const About = memo(function About() {
 
             <div>
               <p className="mb-3 font-mono text-[11px] text-zinc-500">credit hours by term, every graded term at 4.00 · select a term to see its classes</p>
-              <ol className="grid grid-cols-5 gap-1">
+              <ol className="grid grid-cols-6 gap-1">
                 {edu.terms.map((term) => {
                   const isOpen = term.t === openTerm;
                   return (
@@ -1483,7 +1491,7 @@ const About = memo(function About() {
                         <span className="font-mono text-[11px] text-zinc-200 tabular-nums">{term.hours} h</span>
                         <span className="font-mono text-[10px] text-zinc-500">{term.t}</span>
                         <span className={cx("font-mono text-[10px]", term.now ? "text-emerald-400" : "text-zinc-400")}>
-                          {term.now ? "in progress" : term.gpa}
+                          {term.now ? "now" : term.gpa}
                         </span>
                       </button>
                     </li>
@@ -1514,6 +1522,12 @@ const About = memo(function About() {
                         </li>
                       ))}
                     </ul>
+                    {activeTerm.note ? (
+                      <p className="mt-1 border-t border-white/5 pt-2 font-mono text-[11px] text-zinc-500">
+                        <span className="text-emerald-500">// </span>
+                        {activeTerm.note}
+                      </p>
+                    ) : null}
                   </div>
                 ) : null}
               </div>
@@ -1537,9 +1551,11 @@ const About = memo(function About() {
                 <span className="flex items-center gap-1.5">
                   <span className="course-h">H</span> honors
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> this term
-                </span>
+                {C.coursework.some((group) => group.items.some((course) => course.now)) ? (
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> this term
+                  </span>
+                ) : null}
               </p>
             </div>
             {C.coursework.map((group) => (
