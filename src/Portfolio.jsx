@@ -126,7 +126,7 @@ export const RESUME = {
     notes: [
       "**GPA:** 4.00/4.00 | Craig & Galen Brown Engineering Honors Program",
       "**Relevant Coursework:** Data Structures and Algorithms, Computer Systems, Computer Architecture and Design, Signals and Systems, Circuit Theory",
-      "**Awards:** Andy Grove Scholar, Dean's Honor Roll (Fall 2025, Spring 2026), AP Scholar with Distinction",
+      "**Awards:** Andy Grove Scholar, Dean's Honor Roll (Fall 2025, Spring 2026)",
     ],
   },
   experience: [
