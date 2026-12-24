@@ -41,6 +41,19 @@
 \pdfgentounicode=1
 
 %-------------------------
+% In-person (printed) version: no hyperlinks, profile addresses written out.
+% Build it with:
+%   pdflatex -jobname=resume_in_person "\def\inperson{}\input{resume.tex}"
+% \link{url}{label}{printed text}
+\ifdefined\inperson
+  \newcommand{\link}[3]{#3}
+  \newcommand{\headerbreak}{\\}
+\else
+  \newcommand{\link}[3]{\href{#1}{\underline{#2}}}
+  \newcommand{\headerbreak}{$|$}
+\fi
+
+%-------------------------
 % Custom commands
 \newcommand{\resumeItem}[1]{
   \item\small{
@@ -79,10 +92,10 @@
 \begin{center}
     {\Huge Raymond Yang} \\ \vspace{2pt}
     \small Austin, TX $|$ 
-    \href{mailto:raymondyang490@gmail.com}{\underline{raymondyang490@gmail.com}} $|$
-    \href{https://www.linkedin.com/in/raymond-yang-tamu/}{\underline{LinkedIn}} $|$
-    \href{https://github.com/Raymond0562}{\underline{GitHub}} $|$
-    \href{https://raymondyang.vercel.app/}{\underline{Portfolio}}
+    \link{mailto:raymondyang490@gmail.com}{raymondyang490@gmail.com}{raymondyang490@gmail.com} \headerbreak{}
+    \link{https://www.linkedin.com/in/raymond-yang-tamu/}{LinkedIn}{linkedin.com/in/raymond-yang-tamu} $|$
+    \link{https://github.com/Raymond0562}{GitHub}{github.com/Raymond0562} $|$
+    \link{https://raymondyang.vercel.app/}{Portfolio}{raymondyang.vercel.app}
 \end{center}
 
 
@@ -148,7 +161,7 @@
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{\href{https://github.com/Raymond0562/World-Cup-Predictor}{\underline{World Cup Predictor}}} $|$ \emph{Python, scikit-learn, XGBoost, LightGBM, Streamlit}}{}
+          {\textbf{\link{https://github.com/Raymond0562/World-Cup-Predictor}{World Cup Predictor}{World Cup Predictor}} $|$ \emph{Python, scikit-learn, XGBoost, LightGBM, Streamlit}}{}
           \resumeItemListStart
             \resumeItem{Trained 4 classifiers on \textbf{49,500+} matches, reaching \textbf{60.8\%} test accuracy with \textbf{XGBoost} and \textbf{LightGBM}}
             \resumeItem{Engineered Elo, rolling-form, and momentum features with a leakage-free chronological train/test split}
@@ -156,14 +169,14 @@
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{\href{https://github.com/Raymond0562/can-uart-telemetry-relay}{\underline{Real-Time CAN-to-UART Telemetry Relay}}} $|$ \emph{Embedded C}}{}
+          {\textbf{\link{https://github.com/Raymond0562/can-uart-telemetry-relay}{Real-Time CAN-to-UART Telemetry Relay}{Real-Time CAN-to-UART Telemetry Relay}} $|$ \emph{Embedded C}}{}
           \resumeItemListStart
             \resumeItem{Wrote interrupt-driven firmware relaying every \textbf{CAN} frame over \textbf{UART} via a \textbf{32-slot} ring buffer}
             \resumeItem{Encoded messages into \textbf{14-byte} frames and dropped overflow so the bus never stalls or overwrites data}
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{\href{https://github.com/Raymond0562/File_Organizer}{\underline{Automated File Organizer}}} $|$ \emph{Python, watchdog, Multithreading}}{}
+          {\textbf{\link{https://github.com/Raymond0562/File_Organizer}{Automated File Organizer}{Automated File Organizer}} $|$ \emph{Python, watchdog, Multithreading}}{}
           \resumeItemListStart
             \resumeItem{Built a real-time monitor sorting \textbf{40} file types into 6 categories using concurrent thread pools}
             \resumeItem{Moved files only after 3 stable size checks, never touching in-progress downloads; supports one-command undo}
@@ -180,7 +193,7 @@
      \textbf{Systems/Hardware}{: Embedded Systems, Multithreading, Virtual Memory, Interrupts, ARMv8, CAN, UART, Linux} \\
      \textbf{Security/Networking}{: TPM Attestation, Red Teaming (MITM, ARP Spoofing), Scapy, iptables, VLANs, MAVLink} \\
      \textbf{Tools/Frameworks}{: Git, Visual Studio, Icarus Verilog, GTKWave, pandas, NumPy, scikit-learn, XGBoost} \\
-     \textbf{Spoken}{: Mandarin (fluent), Spanish (proficient)}
+     \textbf{Spoken}{: Mandarin (fluent)}
     }}
  \end{itemize}
 

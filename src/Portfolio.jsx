@@ -110,7 +110,7 @@ import {
  * -------------------------------------------------------------------------- */
 
 /* [EDIT HERE] Resume content.
- * Mirrors docs/resume/resume.tex (the LaTeX resume): when one changes, change
+ * Mirrors resume/resume.tex (the LaTeX resume): when one changes, change
  * the other, then run `npm run resume-pdf`. Text between **double stars** is
  * bold, like \textbf{} in the LaTeX. Only the Resume view and "Copy as text"
  * read this; the timeline keeps its own longer wording.
@@ -206,7 +206,7 @@ export const RESUME = {
     { k: "Systems/Hardware", v: "Embedded Systems, Multithreading, Virtual Memory, Interrupts, ARMv8, CAN, UART, Linux" },
     { k: "Security/Networking", v: "TPM Attestation, Red Teaming (MITM, ARP Spoofing), Scapy, iptables, VLANs, MAVLink" },
     { k: "Tools/Frameworks", v: "Git, Visual Studio, Icarus Verilog, GTKWave, pandas, NumPy, scikit-learn, XGBoost" },
-    { k: "Spoken", v: "Mandarin (fluent), Spanish (proficient)" },
+    { k: "Spoken", v: "Mandarin (fluent)" },
   ],
 };
 
@@ -841,6 +841,12 @@ const cx = (...parts) => parts.filter(Boolean).join(" ");
 
 /** False during the Node smoke render in build.mjs, where window is missing. */
 const IN_BROWSER = typeof window !== "undefined";
+
+/* Opening the site at #resume-in-person shows the resume with no hyperlinks and
+ * the profile addresses written out, for printing. Nothing on the site links to
+ * it; `npm run resume-pdf` uses it to make the in-person PDF. */
+const IN_PERSON = IN_BROWSER && window.location.hash === "#resume-in-person";
+
 /** Category id -> category, so cards do not scan the list on every render. */
 const CATEGORY_BY_ID = new Map(C.categories.map((category) => [category.id, category]));
 
@@ -2724,12 +2730,17 @@ const ResumeSheet = memo(function ResumeSheet({ onDownload, onCopy }) {
             <span>{R.location}</span>
             <span aria-hidden="true">|</span>
             <span className="select-all">{C.contact.email}</span>
-            {links.map((link) => (
+            {links.map((link, i) => (
               <React.Fragment key={link.label}>
-                <span aria-hidden="true">|</span>
-                <ExternalLink href={link.href} className="underline underline-offset-2">
-                  {link.label}
-                </ExternalLink>
+                {/* In person, the written-out addresses get their own line. */}
+                {IN_PERSON && i === 0 ? <span className="basis-full" /> : <span aria-hidden="true">|</span>}
+                {IN_PERSON ? (
+                  <span>{displayUrl(link.href)}</span>
+                ) : (
+                  <ExternalLink href={link.href} className="underline underline-offset-2">
+                    {link.label}
+                  </ExternalLink>
+                )}
               </React.Fragment>
             ))}
           </p>
@@ -2760,7 +2771,7 @@ const ResumeSheet = memo(function ResumeSheet({ onDownload, onCopy }) {
 
         <SheetSection title="Projects">
           {R.projects.map((project) => {
-            const href = project.url ? safeHref(project.url) : "";
+            const href = project.url && !IN_PERSON ? safeHref(project.url) : "";
             return (
               <div key={project.name} className="flex flex-col gap-0.5">
                 <p className="text-[13.5px]">
@@ -3646,7 +3657,7 @@ const Background = memo(function Background() {
  * @returns {"timeline"|"sheet"}
  */
 function initialView() {
-  return IN_BROWSER && window.location.hash === "#resume" ? "sheet" : "timeline";
+  return IN_PERSON || (IN_BROWSER && window.location.hash === "#resume") ? "sheet" : "timeline";
 }
 
 /**
